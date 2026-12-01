@@ -84,6 +84,31 @@ void SetupPlots()
    //--- settings CSAA-Buy
    PlotIndexSetInteger(34, PLOT_ARROW, 225);
 
+   //--- signal visibility
+   SetSignalVisible(10, 11, InpShowCSAK);
+   SetSignalVisible(25, 26, InpShowCSAK2);
+   SetSignalVisible(33, 34, InpShowCSAA);
+   SetSignalVisible(12, 13, InpShowExtreme);
+   SetSignalVisible(14, 15, InpShowMomentum);
+   SetSignalVisible(16, 17, InpShowReentry);
+   SetSignalVisible(19, 20, InpShowTPW);
+   SetSignalVisible(29, 30, InpShowMHV);
+   SetSignalVisible(21, 22, InpShowRejectionEMA50);
+   SetSignalVisible(23, 24, InpShowGAPRejection);
+   SetSignalVisible(27, 28, InpShowCrossEMA50mBB);
+   SetSignalVisible(31, 32, InpShowWickTouchBB);
+}
+
+//+------------------------------------------------------------------+
+//| Hide sell/buy plot pair (Berechnung bleibt aktiv)                |
+//+------------------------------------------------------------------+
+void SetSignalVisible(int sellPlot, int buyPlot, bool show)
+{
+   if (show)
+      return;
+
+   PlotIndexSetInteger(sellPlot, PLOT_DRAW_TYPE, DRAW_NONE);
+   PlotIndexSetInteger(buyPlot, PLOT_DRAW_TYPE, DRAW_NONE);
 }
 
 //+------------------------------------------------------------------+
